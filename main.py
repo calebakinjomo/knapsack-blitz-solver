@@ -20,10 +20,9 @@ INF = 1 << 62
 def solve_cap(items, W):
     """DP over capacities. dp[c] = best value with weight exactly <= c."""
     dp = [0] * (W + 1)
-    lim = W + 1
     for w, v in items:
         dp[w:] = [a if a >= b + v else b + v
-                  for a, b in zip(dp[w:], dp[:lim - w])]
+                  for a, b in zip(dp[w:], dp)]
     return dp[W]
 
 
@@ -31,10 +30,9 @@ def solve_val(items, W, V):
     """DP over values. dp[v] = min weight achieving value v."""
     dp = [INF] * (V + 1)
     dp[0] = 0
-    lim = V + 1
     for w, v in items:
         dp[v:] = [a if a <= b + w else b + w
-                  for a, b in zip(dp[v:], dp[:lim - v])]
+                  for a, b in zip(dp[v:], dp)]
     # largest v with dp[v] <= W; dp[0] == 0 always qualifies.
     ok = list(map(W.__ge__, dp))
     return V - ok[::-1].index(True)
